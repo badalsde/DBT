@@ -1,0 +1,1 @@
+{%- set var = "Badal Kumar" -%} {{ var }}
