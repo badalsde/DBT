@@ -1,36 +1,95 @@
+# --------------------------------------------------
+# Project Configuration
+# --------------------------------------------------
 
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
+# Name of the dbt project.
+# Use only lowercase letters and underscores.
 name: 'badal_dbt'
+
+# Version of the dbt project.
 version: '1.0.0'
 
-# This setting configures which "profile" dbt uses for this project.
+# dbt project configuration version.
+# Version 2 is the standard for modern dbt projects.
+config-version: 2
+
+# Name of the profile defined in profiles.yml.
+# This profile contains database connection details.
 profile: 'badal_dbt'
 
-# These configurations specify where dbt should look for different types of files.
-# The `model-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
+
+# --------------------------------------------------
+# Directory Configuration
+# --------------------------------------------------
+
+# Directory containing SQL models.
 model-paths: ["models"]
+
+# Directory containing analytical SQL files.
 analysis-paths: ["analyses"]
+
+# Directory containing data tests.
 test-paths: ["tests"]
+
+# Directory containing seed CSV files.
 seed-paths: ["seeds"]
+
+# Directory containing reusable Jinja macros.
 macro-paths: ["macros"]
+
+# Directory containing snapshot definitions.
 snapshot-paths: ["snapshots"]
 
-clean-targets:         # directories to be removed by `dbt clean`
+
+# --------------------------------------------------
+# Clean Configuration
+# --------------------------------------------------
+
+# Directories removed when executing dbt clean.
+# target: Contains compiled SQL and execution artifacts.
+# dbt_packages: Contains installed dbt packages.
+clean-targets:
   - "target"
   - "dbt_packages"
 
 
-# Configuring models
-# Full documentation: https://docs.getdbt.com/docs/configuring-models
+# --------------------------------------------------
+# Model Configuration
+# --------------------------------------------------
 
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
+# Project-level model configurations.
 models:
+
+  # Configuration for the badal_dbt project.
   badal_dbt:
-    # Config indicated by + and applies to all files under models/example/
-    models:
+
+    # BRONZE LAYER
+    # Stores raw or minimally transformed source data.
+    bronze:
+      # Materialize bronze models as database tables.
       +materialized: table
+
+      # Custom schema for bronze models.
+      +schema: bronze
+
+    # SILVER LAYER
+    # Stores cleaned, validated, and standardized data.
+    silver:
+      # Materialize silver models as database tables.
+      +materialized: table
+
+      # Custom schema for silver models.
+      +schema: silver
+
+    # GOLD LAYER
+    # Stores business-ready and aggregated data.
+    gold:
+      # Materialize gold models as database tables.
+      +materialized: table
+
+      # Custom schema for gold models.
+      +schema: gold
+
+seeds:
+  badal_dbt:
+    +schema: bronze
